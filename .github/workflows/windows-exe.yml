@@ -13,6 +13,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Verify native Windows status on loopback
+        run: python -c "from wake_sleep.status import ping_host; raise SystemExit(0 if ping_host('127.0.0.1') else 1)"
       - run: pyinstaller packaging/wake-and-sleep.spec
       - name: headless self-test
         run: .\dist\WakeAndSleep.exe --selftest

@@ -127,3 +127,35 @@ def test_probe_words():
     assert probe(machine, ping=lambda _h: False, tcp=lambda *_a: True) == ("down", "No answer.")
     assert probe(machine, ping=lambda _h: True, tcp=lambda *_a: False) == ("down", "Up, port closed.")
     assert probe(machine, ping=lambda _h: True, tcp=lambda *_a: True) == ("up", "It answers.")
+
+
+@pytest.mark.parametrize(
+    ("platform", "options"),
+    [("win32", ["-n", "1", "-w", "2000"]), ("linux", ["-c", "1", "-W", "2"])],
+)
+def test_status_ping_uses_native_timeout(monkeypatch, platform, options):
+    from types import SimpleNamespace
+    from wake_sleep import status
+
+    calls = []
+
+    def run(argv, **kwargs):
+        calls.append(argv)
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr("sys.platform", platform)
+    monkeypatch.setattr(status.subprocess, "run", run)
+    assert status.probe({"host": "192.0.2.50"}) == ("up", "It answers.")
+    assert calls == [["ping", *options, "192.0.2.50"]]
+
+
+def test_local_ping_error_does_not_trigger_scheduled_wake(monkeypatch):
+    from types import SimpleNamespace
+    from wake_sleep import status
+
+    machine = {"host": "192.0.2.50", "wake_at": "08:00"}
+    monkeypatch.setattr(status.subprocess, "run", lambda *a, **kw: SimpleNamespace(returncode=2))
+    state, reason = status.probe(machine)
+    assert state == "unknown"
+    assert "Ping" in reason
+    assert planned(machine, state, datetime(2026, 12, 14, 8, 0)) is None

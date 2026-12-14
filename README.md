@@ -81,7 +81,7 @@ Wake-on-LAN has to be turned on in that computer's own firmware and operating sy
 
 `config.example.json` uses the names `nas` and `media-pc`, MAC addresses `AA:BB:CC:DD:EE:FF` and `11:22:33:44:55:66`, and addresses in `192.0.2.0/24` (TEST-NET-1). Replace them with your own. Do not commit your real list.
 
-`check_port` is optional. When it is set, the machine counts as up only if ping works and that port is open.
+`check_port` is optional. When it is set, the machine counts as up only if ping works and that port is open. If the local ping tool cannot run or reports a probe error, status is **unknown** and the scheduler skips that machine.
 
 ## FAQ
 
