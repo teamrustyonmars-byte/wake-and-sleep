@@ -15,6 +15,12 @@ def _examples() -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def test_selftest_loads_sample_and_exits_zero():
+    from wake_sleep.__main__ import main
+
+    assert main(["--selftest"]) == 0
+
+
 def test_window_builds_and_locks_never_off():
     app = QApplication.instance() or QApplication([])
     config = _examples()

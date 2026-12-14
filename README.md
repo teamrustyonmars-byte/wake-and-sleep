@@ -55,7 +55,9 @@ Your real list is saved under `$XDG_CONFIG_HOME/wake-and-sleep/machines.json` (o
 
 ## Windows
 
-PyInstaller cannot build a Windows `.exe` from Linux. The workflow `.github/workflows/windows-exe.yml` runs on `windows-latest` and uploads `WakeAndSleep.exe` as a build artifact. It does not publish a release by itself.
+PyInstaller cannot build a Windows `.exe` from Linux. The workflow `.github/workflows/windows-exe.yml` runs on `windows-latest`, runs `WakeAndSleep.exe --selftest`, and uploads `WakeAndSleep.exe` as a build artifact. It does not publish a release by itself.
+
+`--selftest` loads `config.example.json`, builds one magic packet, opens and closes the window off-screen, and exits 0. It does not send a packet.
 
 The `.exe` is not signed.
 
