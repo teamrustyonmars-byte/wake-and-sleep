@@ -1,0 +1,37 @@
+{
+  "start_with_session": false,
+  "machines": [
+    {
+      "name": "nas",
+      "mac": "AA:BB:CC:DD:EE:FF",
+      "host": "192.0.2.10",
+      "broadcast": "192.0.2.255",
+      "wol_port": 9,
+      "check_port": null,
+      "os": "linux",
+      "ssh_user": "admin",
+      "ssh_key": "",
+      "never_off": true,
+      "hold": false,
+      "watts": 40,
+      "wake_at": "07:30",
+      "sleep_at": ""
+    },
+    {
+      "name": "media-pc",
+      "mac": "11:22:33:44:55:66",
+      "host": "192.0.2.50",
+      "broadcast": "192.0.2.255",
+      "wol_port": 9,
+      "check_port": 22,
+      "os": "linux",
+      "ssh_user": "admin",
+      "ssh_key": "",
+      "never_off": false,
+      "hold": false,
+      "watts": 80,
+      "wake_at": "08:00",
+      "sleep_at": "23:00"
+    }
+  ]
+}
