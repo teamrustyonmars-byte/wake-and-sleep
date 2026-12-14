@@ -4,20 +4,24 @@ from __future__ import annotations
 
 import socket
 import subprocess
+import sys
 
 
-def ping_host(host: str) -> bool:
+def ping_host(host: str) -> bool | None:
     if not host or host.startswith("-") or any(ch.isspace() for ch in host):
-        return False
+        return None
+    options = ["-n", "1", "-w", "2000"] if sys.platform == "win32" else ["-c", "1", "-W", "2"]
     try:
         proc = subprocess.run(
-            ["ping", "-c", "1", "-W", "2", host],
-            capture_output=True,
-            text=True,
+            ["ping", *options, host],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
             timeout=8,
         )
-    except (FileNotFoundError, subprocess.TimeoutExpired):
-        return False
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if proc.returncode not in (0, 1):
+        return None
     return proc.returncode == 0
 
 
@@ -31,7 +35,10 @@ def port_open(host: str, port: int, timeout: float = 2) -> bool:
 
 def probe(machine: dict, ping=ping_host, tcp=port_open) -> tuple[str, str]:
     host = machine.get("host") or ""
-    if not ping(host):
+    reachable = ping(host)
+    if reachable is None:
+        return "unknown", "Ping could not check this host."
+    if not reachable:
         return "down", "No answer."
     port = machine.get("check_port")
     if port:
