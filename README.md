@@ -1,6 +1,8 @@
 # Wake & Sleep
 
-A desktop app to wake, check, and sleep the computers on a home network. The same Python code runs on Linux and Windows. Windows users get one `.exe`.
+No server. Double-click it. A machine you mark never-off cannot be switched off from this app. The sample uses that flag for the NAS.
+
+Wake sends one wake-on-LAN packet. Status shows whether a machine answers. Sleep and shut down always ask first. The same Python code runs on Linux. Windows is one `.exe`.
 
 Author: Jason Richardson (teamrustyonmars-byte)
 
@@ -8,13 +10,11 @@ Author: Jason Richardson (teamrustyonmars-byte)
 
 ## Screenshot
 
-Wide window:
+The sample list. Names are `nas` and `media-pc`. Addresses are documentation-only (`192.0.2.0/24`).
 
-![Wake and Sleep on a wide window](docs/screenshot-desktop.png)
+![Wake and Sleep](docs/screenshot-desktop.png)
 
-Narrow window:
-
-![Wake and Sleep narrowed](docs/screenshot-narrow.png)
+Narrow window: [docs/screenshot-narrow.png](docs/screenshot-narrow.png).
 
 ## What it does
 
@@ -31,39 +31,19 @@ Nothing runs at login until you tick **Start when I sign in**. There is no telem
 
 ## Install on Linux
 
-One command, from this folder:
-
-```sh
-./install.sh
-```
-
-Then:
-
-```sh
-.venv/bin/python -m wake_sleep
-```
-
-To click around the sample list first (documentation addresses only, nothing on your network):
-
-```sh
-.venv/bin/python -m wake_sleep --config config.example.json
-```
+1. From this folder, run `./install.sh`.
+2. Try the sample list first. It uses documentation addresses only: `.venv/bin/python -m wake_sleep --config config.example.json`.
+3. Your own list is saved under `$XDG_CONFIG_HOME/wake-and-sleep/machines.json` (or `~/.config/wake-and-sleep/machines.json`). The sample file stays in the folder you cloned.
 
 On Debian or Ubuntu, if `python3 -m venv` fails, install `python3-venv`, or install [uv](https://docs.astral.sh/uv/) and run `./install.sh` again.
 
-Your real list is saved under `$XDG_CONFIG_HOME/wake-and-sleep/machines.json` (or `~/.config/wake-and-sleep/machines.json`). The sample file stays in the folder you cloned.
-
 ## Windows
 
-PyInstaller cannot build a Windows `.exe` from Linux. The workflow `.github/workflows/windows-exe.yml` runs on `windows-latest`, runs `WakeAndSleep.exe --selftest`, and uploads `WakeAndSleep.exe` as a build artifact. It does not publish a release by itself.
+1. Download `WakeAndSleep.exe` from this repo's Releases page, and the `SHA256SUMS.txt` next to it. Check the hash before you run the file.
+2. The `.exe` is unsigned, so Windows SmartScreen warns. If you trust the file you checked, click **More info**, then **Run anyway**. If you do not trust it, close the warning and do not run it.
+3. Double-click `WakeAndSleep.exe`. There is no server to install.
 
-`--selftest` loads `config.example.json`, builds one magic packet, opens and closes the window off-screen, and exits 0. It does not send a packet.
-
-The `.exe` is not signed.
-
-### SmartScreen
-
-Windows shows a SmartScreen warning for an unsigned program. If you trust the file you built, or the artifact you checked, choose **More info**, then **Run anyway**. If you do not trust the file, close the warning and do not run it.
+The Windows build runs on `windows-latest`, runs `WakeAndSleep.exe --selftest`, and the release is cut from a green run. `--selftest` loads `config.example.json`, builds one magic packet, opens and closes the window off-screen, and exits 0. It does not send a packet.
 
 ## What each power button needs
 
